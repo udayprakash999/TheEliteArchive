@@ -19,6 +19,29 @@ const trendingDailyAPI = `https://openlibrary.org/trending/daily.json?limit=20`;
 const trendingWeeklyAPI = `https://openlibrary.org/trending/weekly.json?limit=20`;
 const trendingMonthlyAPI = `https://openlibrary.org/trending/monthly.json?limit=20`;
 
+// trending section
+const trendingBtns = document.querySelectorAll(".trendingBtn");
+trendingBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    trendingBtns.forEach(btn=>{
+      btn.classList.remove('active')
+    })
+    const tag = btn.dataset.tag;
+    if (tag === "weekly") {
+      btn.classList.add('active')
+      fetchTrending(trendingWeeklyAPI);
+    }
+    if (tag === "monthly") {
+      btn.classList.add('active')
+      fetchTrending(trendingMonthlyAPI);
+    }
+    if (tag === "daily") {
+      btn.classList.add('active')
+      fetchTrending(trendingDailyAPI);
+    }
+  });
+});
+fetchTrending(trendingDailyAPI);
 async function fetchTrending(trendingAPI) {
   trendingContainer.innerHTML = ``;
   let result = await fetchAPI(trendingAPI);
@@ -29,7 +52,7 @@ async function fetchTrending(trendingAPI) {
   });
 }
 
-fetchTrending(trendingDailyAPI);
+// Book Card UI
 
 function generateBookCard(data) {
   const title = data.title;
@@ -51,7 +74,6 @@ function generateBookCard(data) {
     </div>`;
   return bookCard;
 }
-
 function getCoverImage(id) {
   const imgURL = `https://covers.openlibrary.org/b/id/${id}-L.jpg`;
   return imgURL;
