@@ -23,20 +23,20 @@ const trendingMonthlyAPI = `https://openlibrary.org/trending/monthly.json?limit=
 const trendingBtns = document.querySelectorAll(".trendingBtn");
 trendingBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
-    trendingBtns.forEach(btn=>{
-      btn.classList.remove('active')
-    })
+    trendingBtns.forEach((btn) => {
+      btn.classList.remove("active");
+    });
     const tag = btn.dataset.tag;
     if (tag === "weekly") {
-      btn.classList.add('active')
+      btn.classList.add("active");
       fetchTrending(trendingWeeklyAPI);
     }
     if (tag === "monthly") {
-      btn.classList.add('active')
+      btn.classList.add("active");
       fetchTrending(trendingMonthlyAPI);
     }
     if (tag === "daily") {
-      btn.classList.add('active')
+      btn.classList.add("active");
       fetchTrending(trendingDailyAPI);
     }
   });
@@ -44,14 +44,22 @@ trendingBtns.forEach((btn) => {
 fetchTrending(trendingDailyAPI);
 async function fetchTrending(trendingAPI) {
   trendingContainer.innerHTML = ``;
-  let result = await fetchAPI(trendingAPI);
-  let books = result.works;
+  const result = await fetchAPI(trendingAPI);
+  const books = result.works;
   books.forEach((book) => {
     const bookCard = generateBookCard(book);
     trendingContainer.appendChild(bookCard);
   });
 }
 
+// Genere Section
+async function fetchGenere(genere) {
+  const genereAPI = `https://openlibrary.org/subjects/${genere}.json?limit=20`;
+  const result = await fetchAPI(genereAPI);
+  const books = result.works;
+  console.log(books);
+}
+fetchGenere("comedy")
 // Book Card UI
 
 function generateBookCard(data) {
